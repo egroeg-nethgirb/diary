@@ -7,6 +7,7 @@ A private diary and expense tracker that runs entirely in the browser and instal
 - **Storage:** your entries are saved as encrypted files in this GitHub repository, through the GitHub API, using a personal access token you type at login. Entries are encrypted with a key made from your password (AES-GCM), so the repository holds only ciphertext. **If you forget the password the data cannot be recovered.**
 - **Offline:** an encrypted copy is kept on the device, so the app opens and saves without internet and syncs when it is back online.
 - **Login:** username (the token) and password. After the first login the device can reopen quickly, and the app locks itself after 30 minutes of inactivity.
+- **Balance:** type your current balance once in Settings. It then moves by itself with every credit and expense dated after that day. Type `balance` in the Ask tab to see the current balance, this month's credit and expense, and last month's closing balance.
 - **Sync:** runs in the background after login. A small "Not synced" pill appears only if syncing has failed twice in a row while online. Tap it to retry.
 
 ## Files

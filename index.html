@@ -101,6 +101,11 @@
 <section id="v-set" class="hide">
   <h1>Settings</h1>
   <div class="card set">
+    <h3>Balance</h3>
+    <div class="row"><input id="balIn" type="text" inputmode="decimal" autocomplete="off" placeholder="Current balance, e.g. 12500" aria-label="Current balance" style="flex:1;width:auto;min-width:10rem"><button class="btn" id="balGo" type="button">Update</button></div>
+    <p class="mute" id="balSt" role="status" style="margin:.6rem 0 0;font-size:.85rem"></p>
+  </div>
+  <div class="card set" style="margin-top:1rem">
     <div class="sech"><h3>Expense categories</h3><button class="pen" type="button" data-tog="catList" aria-label="Show or hide saved categories">✏️</button></div>
     <ul class="chips hide" id="catList"></ul>
     <div class="row"><input id="catIcon" placeholder="🏷️" maxlength="4" style="width:4.5rem"><input id="catName" placeholder="New category, e.g. Pets" style="flex:1;width:auto;min-width:10rem"><button class="btn" id="addCat">Add</button></div>

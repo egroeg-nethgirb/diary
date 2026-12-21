@@ -858,6 +858,26 @@ function askRun(p,exp,cr,today){
 /* ASK-END */
 
 function askMoney(n){return money(n)}
+
+/* ---------- balance: set once in Settings, then moves with every credit and expense ---------- */
+const sumWhere=(list,f)=>list.reduce((t,x)=>f(x.date)?t+x.amount:t,0);
+const balMoney=n=>n<0?'\u2212'+money(-n):money(n);
+/* the balance you typed, plus credits minus expenses dated after that day, plus whatever was added to that same day since */
+function balanceNow(){
+ const b=SD().balance;if(!b||typeof b.amt!=='number')return null;
+ const E=store.exp.data,C=store.cr.data,on=d=>d===b.d,after=d=>d>b.d;
+ return b.amt+(sumWhere(C,on)-b.cr)-(sumWhere(E,on)-b.ex)+sumWhere(C,after)-sumWhere(E,after);
+}
+function balanceView(){
+ const now=balanceNow();
+ if(now===null)return '<span class="mute sub">Balance</span><p>You have not set your balance yet.</p><div class="row" style="margin:0"><button class="btn" type="button" data-v="set">Set it in Settings</button></div>';
+ const t=new Date(TODAY+'T00:00'),m=askMonthRange(t.getFullYear(),t.getMonth()),pm=askMonthRange(t.getFullYear(),t.getMonth()-1);
+ const cr=sumWhere(store.cr.data,d=>d>=m.from&&d<=m.to),ex=sumWhere(store.exp.data,d=>d>=m.from&&d<=m.to);
+ const prev=now-cr+ex; // balance at the end of last month = now, undoing this month
+ return `<span class="mute sub">Balance · ${esc(prettyDay(TODAY))}</span><div class="big${now<0?'':' c'}">${balMoney(now)}</div><span class="mute">current balance</span>`+
+  `<h4>${esc(m.label)}</h4><div class="cmp"><div><span class="mute">Credit</span><b>${askMoney(cr)}</b></div><div><span class="mute">Expense</span><b>${askMoney(ex)}</b></div></div>`+
+  `<div class="lr"><span>Balance at end of ${esc(pm.label)}</span><b>${balMoney(prev)}</b></div>`;
+}
 const askCap=t=>t.charAt(0).toUpperCase()+t.slice(1);
 function askRows(list,n,max){return list.slice(0,n).map(r=>`<div class="lr"><span>${esc(askCap(r.name))}${r.n>1?` <span class="n">×${r.n}</span>`:''}</span><b>${askMoney(r.sum)}</b></div>`).join('')}
 function askLabel(p){
@@ -865,6 +885,7 @@ function askLabel(p){
  return bits.join(' · ');
 }
 function askView(q){
+ if(/\bbalance\b/i.test(q))return balanceView();
  const p=askParse(q,TODAY),r=askRun(p,store.exp.data,store.cr.data,TODAY),what=askLabel(p);
  if(r.versus){
   const f=x=>`<div><span class="mute">${esc(askCap(x.name))}</span><b>${askMoney(x.spent)}</b><span class="mute">${x.n} time${x.n===1?'':'s'}</span></div>`;
@@ -910,7 +931,7 @@ function askGo(q){
 function renderAsk(){
  const ex=$('#askEx');
  if(!ex.children.length){
-  ex.innerHTML=['Spent this month','This month vs last month','Biggest expenses last year','Tea vs coffee','Credits this year','Groceries by month this year'].map(t=>`<li><button type="button">${t}</button></li>`).join('');
+  ex.innerHTML=['Balance','Spent this month','This month vs last month','Biggest expenses last year','Tea vs coffee','Credits this year','Groceries by month this year'].map(t=>`<li><button type="button">${t}</button></li>`).join('');
  }
 }
 $('#askForm').onsubmit=e=>{e.preventDefault();askGo($('#askIn').value);$('#askIn').blur()};
@@ -1174,7 +1195,17 @@ addEventListener('appinstalled',()=>{deferredInstall=null;toast('Notebook is ins
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function renderInstall(){$('#instCard').classList.toggle('hide',standalone()||!deferredInstall)}
 $('#instBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;renderInstall()};
-function renderSet(){renderSetLists();renderOffline();renderInstall()}
+function renderBalSet(){
+ const b=SD().balance,n=balanceNow();
+ $('#balSt').textContent=n===null?'Type your balance once. After that it follows your credits and expenses by itself.':`Set to ${balMoney(b.amt)} on ${new Date(b.d+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}. Now ${balMoney(n)}.`;
+}
+$('#balGo').onclick=()=>{
+ const v=parseFloat($('#balIn').value.replace(/[\u20b9,\s]/g,'').replace(/^\u2212/,'-'));
+ if(!isFinite(v)){toast('Type the balance as a number, e.g. 12500',1);return}
+ saveSet(()=>{SD().balance={amt:Math.round(v*100)/100,d:TODAY,cr:sumWhere(store.cr.data,d=>d===TODAY),ex:sumWhere(store.exp.data,d=>d===TODAY)}}).then(()=>{$('#balIn').value='';renderBalSet()});
+};
+$('#balIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#balGo').click()}});
+function renderSet(){renderSetLists();renderBalSet();renderOffline();renderInstall()}
 
 function rollDay(){
  const n=ymd(new Date());if(n===TODAY)return;
