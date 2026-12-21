@@ -56,7 +56,6 @@
   <div class="card swipe" id="expCard">
     <div class="dayhd"><button type="button" id="ePrevDay" aria-label="Previous day">‹</button><h3 id="elabel"></h3><button type="button" id="eNextDay" aria-label="Next day">›</button></div>
     <textarea id="expIn" aria-label="Expenses and credits for this day" placeholder="Starbucks coffee 6&#10;Uber to work 12&#10;Credit Salary 50000"></textarea>
-    <p class="mute" id="expHint">One entry per line with the amount at the end. Start a line with credit for money received. Add @Category at the end to set a category. It saves by itself.</p>
     <div class="row"><button class="btn" id="addExp">Save</button><span class="mute" id="expSt"></span></div>
   </div>
   <div class="card calcard"><div class="calh"><button id="eprev" aria-label="Previous month">‹</button><button class="ml" id="emlabel" type="button" aria-label="Choose month and year"></button><button id="enext" aria-label="Next month">›</button></div><div class="pk hide" id="epk"></div><div class="grid" id="ecal"></div></div>
@@ -100,40 +99,45 @@
 </section>
 <section id="v-set" class="hide">
   <h1>Settings</h1>
-  <div class="card set">
-    <h3>Balance</h3>
+  <details class="card set acc">
+    <summary><span>Balance</span></summary>
     <div class="row"><input id="balIn" type="text" inputmode="decimal" autocomplete="off" placeholder="Current balance, e.g. 12500" aria-label="Current balance" style="flex:1;width:auto;min-width:10rem"><button class="btn" id="balGo" type="button">Update</button></div>
     <p class="mute" id="balSt" role="status" style="margin:.6rem 0 0;font-size:.85rem"></p>
-  </div>
-  <div class="card set" style="margin-top:1rem">
-    <div class="sech"><h3>Expense categories</h3><button class="pen" type="button" data-tog="catList" aria-label="Show or hide saved categories">✏️</button></div>
+  </details>
+  <details class="card set acc">
+    <summary><span>Expense categories</span></summary>
+    <div class="sech" style="justify-content:flex-end"><span class="mute" style="font-size:.85rem">Saved categories</span><button class="pen" type="button" data-tog="catList" aria-label="Show or hide saved categories">✏️</button></div>
     <ul class="chips hide" id="catList"></ul>
     <div class="row"><input id="catIcon" placeholder="🏷️" maxlength="4" style="width:4.5rem"><input id="catName" placeholder="New category, e.g. Pets" style="flex:1;width:auto;min-width:10rem"><button class="btn" id="addCat">Add</button></div>
-    <div class="sech" style="margin-top:1.2rem"><h3>Keywords</h3><button class="pen" type="button" data-tog="kwList" aria-label="Show or hide saved keywords">✏️</button></div>
+  </details>
+  <details class="card set acc">
+    <summary><span>Keywords</span></summary>
+    <div class="sech" style="justify-content:flex-end"><span class="mute" style="font-size:.85rem">Saved keywords</span><button class="pen" type="button" data-tog="kwList" aria-label="Show or hide saved keywords">✏️</button></div>
     <ul class="chips hide" id="kwList"></ul>
     <div class="row"><input id="kwWord" placeholder="Word, e.g. dmart" style="flex:1;width:auto;min-width:9rem"><select id="kwCat"></select><button class="btn" id="addKw">Add</button></div>
-  </div>
-  <div class="card set" style="margin-top:1rem">
-    <div class="sech"><h3>Short forms</h3><button class="pen" type="button" data-tog="shList" aria-label="Show or hide saved short forms">✏️</button></div>
+  </details>
+  <details class="card set acc">
+    <summary><span>Short forms</span></summary>
+    <div class="sech" style="justify-content:flex-end"><span class="mute" style="font-size:.85rem">Saved short forms</span><button class="pen" type="button" data-tog="shList" aria-label="Show or hide saved short forms">✏️</button></div>
     <ul class="chips hide" id="shList"></ul>
     <div class="row"><input id="shKey" placeholder="Short, e.g. sb" style="width:7rem" autocapitalize="off"><input id="shText" placeholder="Full text" style="flex:1;width:auto;min-width:9rem"><select id="shCat"></select><button class="btn" id="addSh">Add</button></div>
-  </div>
-  <div class="card set" style="margin-top:1rem">
-    <h3>Import old data</h3>
+  </details>
+  <details class="card set acc">
+    <summary><span>Import old data</span></summary>
     <select id="impType" aria-label="What are you importing?"><option value="exp">Expenses and credits</option><option value="diary">Diary notes</option></select>
     <textarea id="impText" aria-label="Paste your notes" style="min-height:220px;margin-top:.6rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem" placeholder="05/01/2026&#10;Starbucks coffee 6&#10;Uber to work 12&#10;credit Salary 50000&#10;&#10;06/01/2026&#10;Lunch 8"></textarea>
     <div class="row"><button class="btn" id="impGo">Import</button></div>
     <p class="mute" id="impSt" role="status"></p>
-  </div>
+  </details>
   <div class="card set hide" id="instCard" style="margin-top:1rem">
     <div class="row" style="margin:0"><button class="btn" id="instBtn" type="button">Install app</button></div>
   </div>
-  <div class="card set" style="margin-top:1rem">
-    <h3>Offline use</h3>
+  <details class="card set acc">
+    <summary><span>Offline use</span></summary>
     <label class="chk"><input type="checkbox" id="offOn"> Keep an offline copy on this device</label>
     <div class="row"><button class="btn ghost" id="offClear" type="button">Remove offline copy</button></div>
     <p class="mute" id="offSt" role="status"></p>
-  </div>
+  </details>
 </section>
 
 </main>
