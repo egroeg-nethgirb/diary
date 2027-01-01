@@ -18,7 +18,7 @@ A private diary and expense tracker that runs entirely in the browser and instal
 | `style.css` | All styles, including the `@font-face` rules for the bundled font |
 | `app.js` | All app logic: encryption, GitHub sync, diary, expenses, dashboard, settings |
 | `sw.js` | Service worker: lets the app open offline |
-| `manifest.webmanifest`, `icon-*.png` | Install-to-home-screen metadata and icons |
+| `manifest.webmanifest`, `icon-*.png`, `logo.svg` | Install-to-home-screen metadata, app icons and the logo source |
 | `fonts/` | Montserrat (latin, 400/600/700), served from this repo instead of Google Fonts. SIL Open Font License, see `fonts/LICENSE.txt` |
 
 ## Updating the app
