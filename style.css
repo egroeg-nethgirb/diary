@@ -180,8 +180,8 @@ html.resuming #lockForm::after{content:"";display:block;height:2px;width:44%;mar
 #lock{position:fixed;inset:0;display:flex;padding:1rem;z-index:10;overflow:auto;color:#f4eddd;font-family:var(--sans);background:radial-gradient(55% 45% at 50% 10%,rgba(214,179,106,.3),transparent 70%),radial-gradient(60% 55% at 92% 88%,rgba(60,84,170,.6),transparent 70%),radial-gradient(55% 45% at 10% 85%,rgba(125,90,45,.38),transparent 70%),radial-gradient(50% 50% at 92% 8%,rgba(30,40,100,.75),transparent 70%),#090b14}
 body.locked nav,body.locked main{display:none}
 #lockForm{width:100%;max-width:380px;margin:auto;padding:2rem 2rem 1.8rem;border-radius:44px;background:linear-gradient(160deg,rgba(255,250,235,.15),rgba(255,250,235,.04));border:1px solid rgba(226,196,135,.3);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);box-shadow:0 30px 60px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,244,214,.3);animation:rise .55s cubic-bezier(.2,.7,.2,1)}
-.avatar{width:128px;height:128px;margin:0 auto .6rem;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,rgba(226,196,135,.22),rgba(255,250,235,.06) 70%);box-shadow:inset 0 0 0 1px rgba(226,196,135,.4),inset 0 1px 0 rgba(255,244,214,.3)}
-.avatar svg{width:60%;height:60%;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.avatar{width:128px;height:128px;margin:0 auto .6rem;border-radius:50%;overflow:hidden;background:rgba(255,250,235,.12);box-shadow:inset 0 0 0 1px rgba(226,196,135,.25),inset 0 1px 0 rgba(255,244,214,.3)}
+.avatar svg{width:100%;height:100%;display:block;fill:rgba(244,237,221,.5)}
 #lockForm h1{text-align:center;color:#f4eddd;font:500 1.35rem var(--serif);letter-spacing:.32em;text-transform:uppercase;margin:.2rem 0;padding:0}
 #lockForm .hint{text-align:center;color:rgba(244,237,221,.7);font-size:.85rem;margin:0 0 .4rem}
 #lockForm label{color:#f4eddd}
@@ -312,6 +312,3 @@ details.acc[open]>summary::after{transform:rotate(45deg)}
 details.acc[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.4rem}
 details.acc[open]{padding-bottom:1.2rem}
 @media(prefers-reduced-motion:reduce){details.acc>summary::after{transition:none}}
-
-nav .brand{display:flex;align-items:center;gap:.6rem}
-nav .brand .bm{width:1.25rem;height:1.25rem;color:var(--acc);flex:0 0 auto}
